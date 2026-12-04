@@ -1,21 +1,24 @@
 {
-  "name": "automotive-workshop-service-inspection-portal",
+  "name": "web-project",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Automotive Workshop Service & Inspection Portal (Team 20)",
+  "type": "module",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Ahmed-Mazhar1/Automotive-Workshop-Service-Inspection-Portal.git"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "seed": "node db/seed.js",
+    "test": "node --test tests/*.test.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/Ahmed-Mazhar1/Automotive-Workshop-Service-Inspection-Portal/issues"
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
   },
-  "homepage": "https://github.com/Ahmed-Mazhar1/Automotive-Workshop-Service-Inspection-Portal#readme"
+  "devDependencies": {
+    "supertest": "^7.3.2"
+  }
 }
