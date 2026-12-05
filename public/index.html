@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoCare Workshop — Service & Inspection Portal</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <span class="brand-icon">🔧</span>
+        <div>
+          <h1>AutoCare Workshop</h1>
+          <small>Service &amp; Inspection Portal</small>
+        </div>
+      </div>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-view="services">Services</button>
+        <button class="nav-btn" data-view="book" id="nav-book">Book Service</button>
+        <button class="nav-btn" data-view="dashboard" id="nav-dashboard">My Portal</button>
+      </nav>
+
+      <div class="auth-controls" id="auth-controls">
+        <button class="btn btn-outline" id="open-login-btn">Sign In</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: SERVICE CATALOG -->
+    <section id="view-services" class="view active">
+      <div class="section-header">
+        <div>
+          <h2>Workshop Service Packages</h2>
+          <p>Transparent EGP pricing, certified diagnostics, and digital multi-point inspection reports.</p>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="service-search" placeholder="Search oil change, brakes, AC..." />
+        </div>
+      </div>
+
+      <div id="services-grid" class="services-grid">
+        <p class="muted">Loading workshop services...</p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: CUSTOMER BOOKING FORM -->
+    <section id="view-book" class="view">
+      <div class="form-card">
+        <h2>Schedule Vehicle Service</h2>
+        <p class="muted">Enter your vehicle details and preferred appointment date. Must be signed in as a customer.</p>
+
+        <form id="booking-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="service-select">Service Package *</label>
+              <select id="service-select" name="service_id" required>
+                <option value="">-- Select a service --</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="appointment-date">Preferred Date &amp; Time *</label>
+              <input type="datetime-local" id="appointment-date" name="appointment_date" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vehicle-make">Vehicle Make *</label>
+              <input type="text" id="vehicle-make" name="vehicle_make" placeholder="e.g. Toyota, Hyundai, BMW" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vehicle-model">Vehicle Model &amp; Year *</label>
+              <input type="text" id="vehicle-model" name="vehicle_model" placeholder="e.g. Corolla 2022" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vehicle-vin">17-Character VIN *</label>
+              <input type="text" id="vehicle-vin" name="vin" maxlength="17" placeholder="e.g. 1HGCM82633A004352" required />
+            </div>
+
+            <div class="form-group">
+              <label for="vehicle-mileage">Current Mileage (km) *</label>
+              <input type="number" id="vehicle-mileage" name="mileage" min="0" step="1" placeholder="e.g. 65000" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-notes">Symptoms or Notes (Optional)</label>
+            <textarea id="customer-notes" name="notes" rows="3" placeholder="Describe any noises, dashboard warning lights, or special requests..."></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ROLE-BASED DASHBOARD (CUSTOMER / TECHNICIAN) -->
+    <section id="view-dashboard" class="view">
+      <div class="section-header">
+        <div>
+          <h2 id="dashboard-title">Service &amp; Inspection Portal</h2>
+          <p id="dashboard-subtitle" class="muted">Sign in to view your bookings or manage bay inspections.</p>
+        </div>
+        <button class="btn btn-outline" id="refresh-bookings-btn">Refresh</button>
+      </div>
+
+      <div id="bookings-list" class="bookings-list">
+        <div class="empty-state">
+          <p>Please sign in to access your bookings and inspection reports.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- LOGIN / DEMO ROLE SWITCHER MODAL -->
+  <div id="login-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Sign In to Workshop Portal</h3>
+        <button class="icon-btn" id="close-login-btn" aria-label="Close">&times;</button>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" required placeholder="customer@workshop.eg" />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary full-width">Sign In</button>
+      </form>
+
+      <div class="demo-accounts">
+        <p>Quick Demo Fill:</p>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-sm" data-demo="customer">Customer Demo</button>
+          <button type="button" class="btn btn-sm" data-demo="technician">Technician Demo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
