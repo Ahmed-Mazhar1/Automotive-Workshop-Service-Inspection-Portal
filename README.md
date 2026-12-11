@@ -16,8 +16,6 @@ Requires a recent Node.js version with npm.
 
 ```
 npm install
-copy .env.example .env
-# edit .env and set both passwords
 npm run seed
 npm start
 ```
@@ -26,9 +24,11 @@ Then open http://localhost:3000.
 
 **Warning:** `npm run seed` deletes all existing data.
 
-## Demo accounts
-Customer: customer@workshop.eg. Technician: tech@workshop.eg.
-Passwords are the ones you set in `.env` before seeding.
+## Demo accounts (local testing only)
+| Role | Email | Password |
+|---|---|---|
+| Customer | customer@workshop.eg | customer123 |
+| Technician | tech@workshop.eg | tech123 |
 
 ## Work done so far
 - J1: service list with search, category and tier filters, and free time slots
@@ -63,11 +63,11 @@ Passwords are the ones you set in `.env` before seeding.
 ```
 npm test
 ```
-API tests cover filtering, validation, oil change rules, sign-in, access and job completion.
+One API test covers a booking and technician flow, including validation, access and full-slot checks.
 
 ## Remaining
 - Manual testing of the three journeys on desktop and phone
-- Tests for slots and persistence after restart
+- Tests for J1, more invalid inputs, oil change rules and persistence after restart
 - Keyboard, accessibility and browser-compatibility checks
 - Screenshots and request/response evidence
 
