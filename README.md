@@ -28,7 +28,7 @@ Then open http://localhost:3000.
 
 ## Demo accounts
 Customer: customer@workshop.eg. Technician: tech@workshop.eg.
-Passwords are the ones you set in `.env.example` before seeding.
+Passwords are the ones you set in `.env` before seeding.
 
 ## Work done so far
 - J1: service list with search, category and tier filters, and free time slots
