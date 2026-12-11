@@ -27,8 +27,8 @@ Then open http://localhost:3000.
 ## Demo accounts (local testing only)
 | Role | Email | Password |
 |---|---|---|
-| Customer | customer@workshop.eg | customer123 |
-| Technician | tech@workshop.eg | tech123 |
+| Customer | customer@workshop.eg | MSA123 |
+| Technician | tech@workshop.eg | MSA123 |
 
 ## Work done so far
 - J1: service list with search, category and tier filters, and free time slots
