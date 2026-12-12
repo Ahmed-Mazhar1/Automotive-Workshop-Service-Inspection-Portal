@@ -46,8 +46,8 @@
           <legend>Your car</legend>
           <label>Brand<select name="car_brand"></select></label>
           <label>Model<input name="car_model" maxlength="50"></label>
-          <label>Year<input name="car_year" type="number" inputmode="numeric" min="1980"></label>
-          <label class="oil">Mileage (km)<input name="mileage_km" type="number" inputmode="numeric" min="0"></label>
+          <label>Year<input name="car_year" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+          <label class="oil">Mileage (km)<input name="mileage_km" inputmode="numeric" maxlength="7" autocomplete="off"></label>
           <label class="oil">Last oil change (optional)<input name="last_oil_change_date" type="date"></label>
           <label class="full">What is the problem?<textarea name="issue_description" rows="3" maxlength="1000" dir="auto"></textarea></label>
         </fieldset>

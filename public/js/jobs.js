@@ -19,7 +19,7 @@ export function renderJobs() {
       <p><strong>Estimate total: ${egp(j.estimate_total)}</strong></p>
       ${tech ? `
         <div class="row"><textarea aria-label="Inspection notes" maxlength="2000" dir="auto">${esc(j.inspection_notes)}</textarea><button data-action="notes">Save notes</button></div>
-        ${j.status === 'Completed' ? '' : `<div class="row"><input class="desc" aria-label="Cost description" placeholder="Cost description" maxlength="200"><input class="amount" aria-label="Amount in EGP" placeholder="Amount (EGP)" type="number" inputmode="decimal" min="1"><button data-action="cost">Add cost</button></div>`}
+        ${j.status === 'Completed' ? '' : `<div class="row"><input class="desc" aria-label="Cost description" placeholder="Cost description" maxlength="200"><input class="amount" aria-label="Amount in EGP" placeholder="Amount (EGP)" inputmode="decimal"><button data-action="cost">Add cost</button></div>`}
         ${next ? `<div class="row"><button class="primary" data-action="status" data-next="${next}">Mark ${next}</button></div>` : ''}`
       : j.status === 'Booked' ? '<button data-action="cancel">Cancel booking</button>' : ''}
     </article>`;
