@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { getDb } from '../db/database.js';
-import { verifyPassword, requireAuth } from '../middleware/auth.js';
+import { hashPassword, verifyPassword, requireAuth } from '../middleware/auth.js';
+import { validateRegistration } from '../middleware/validators.js';
 
 const router = Router();
 
@@ -15,6 +16,27 @@ router.post('/login', (req, res, next) => {
     if (err) return next(err);
     req.session.user = { id: row.id, name: row.full_name, email: row.email, role: row.role };
     res.json({ user: req.session.user });
+  });
+});
+
+// Customers only: the role is fixed here and never read from the request
+router.post('/register', (req, res, next) => {
+  const { errors, data } = validateRegistration(req.body);
+  if (Object.keys(errors).length) return res.status(422).json({ error: 'Validation failed.', fields: errors });
+  const db = getDb();
+  let id;
+  try {
+    id = db.prepare("INSERT INTO users (full_name, email, password, role) VALUES (?, ?, ?, 'customer')")
+      .run(data.full_name, data.email, hashPassword(data.password)).lastInsertRowid;
+  } catch (err) {
+    if (err.code === 'SQLITE_CONSTRAINT_UNIQUE')
+      return res.status(409).json({ error: 'An account with this email already exists.', fields: { email: 'This email is already registered.' } });
+    return next(err);
+  }
+  req.session.regenerate((err) => {
+    if (err) return next(err);
+    req.session.user = { id, name: data.full_name, email: data.email, role: 'customer' };
+    res.status(201).json({ user: req.session.user });
   });
 });
 

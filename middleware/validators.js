@@ -65,3 +65,16 @@ export function validateBooking(body = {}, service) {
   }
   return { errors, data };
 }
+
+export function validateRegistration(body = {}) {
+  const errors = {};
+  const data = {
+    full_name: text(body.full_name),
+    email: text(body.email).toLowerCase(),
+    password: typeof body.password === 'string' ? body.password : '',
+  };
+  if (!within(data.full_name, 100)) errors.full_name = 'Name is required (max 100 characters).';
+  if (data.email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = 'Enter a valid email.';
+  if (data.password.length < 8 || data.password.length > 100) errors.password = 'Password must be 8 to 100 characters.';
+  return { errors, data };
+}

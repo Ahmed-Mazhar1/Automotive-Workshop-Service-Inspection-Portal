@@ -69,6 +69,40 @@ $('#login-form').addEventListener('submit', async (e) => {
   }
 });
 $('#close-login').addEventListener('click', () => $('#login').close());
+
+const registerForm = $('#register-form');
+$('#open-register').addEventListener('click', () => { $('#login').close(); $('#register').showModal(); });
+$('#close-register').addEventListener('click', () => $('#register').close());
+$('#back-to-login').addEventListener('click', () => { $('#register').close(); $('#login').showModal(); });
+
+registerForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  registerForm.querySelectorAll('.field-error').forEach((el) => el.remove());
+  registerForm.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+  $('#register-error').textContent = '';
+  const { confirm, ...body } = Object.fromEntries(new FormData(registerForm));
+  if (body.password !== confirm) {
+    registerForm.elements.confirm.setAttribute('aria-invalid', 'true');
+    $('#register-error').textContent = 'The two passwords do not match.';
+    return registerForm.elements.confirm.focus();
+  }
+  try {
+    state.user = (await api('/api/auth/register', 'POST', body)).user;
+    registerForm.reset();
+    $('#register').close();
+    render();
+    if (state.view !== 'book') await show('jobs');
+    say(`Welcome, ${state.user.name}. Your account is ready.`);
+  } catch (err) {
+    for (const [name, text] of Object.entries(err.fields ?? {})) {
+      const input = registerForm.elements[name];
+      input?.setAttribute('aria-invalid', 'true');
+      input?.insertAdjacentHTML('afterend', `<span class="error field-error">${esc(text)}</span>`);
+    }
+    $('#register-error').textContent = err.fields ? 'Check the highlighted fields.' : err.message;
+    registerForm.querySelector('[aria-invalid]')?.focus();
+  }
+});
 async function init() {
   initFilters();
   initBooking(async (booking) => {
