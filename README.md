@@ -92,7 +92,11 @@ tests/              api.test.js, validation.test.js
 ```
 npm test
 ```
+<<<<<<< HEAD
 Twelve tests cover server-side service filtering, booking validation, the oil change rule, sign-in and access control, the technician workflow through to completion, and customer registration (valid and invalid input, duplicate emails, the role being fixed to customer, and passwords stored as hashes). They use a temporary in-memory database and do not touch your real data.
+=======
+Six tests cover server-side service filtering, booking validation, the oil change rule, sign-in and access control, and the technician workflow through to completion. They use a temporary in-memory database and do not touch your real data.
+>>>>>>> 82573a0359914e956cb87e6e7025557e78c0d827
  
 ## Defects found and fixed
 - **Year changed from 2010 to 2009 before submitting.** The Year field was a number input, and scrolling the mouse wheel over a focused number input changes its value. Fix: the Year, Mileage and cost-amount fields are now plain numeric text fields, and the server still rejects anything that is not a whole number.
@@ -110,6 +114,10 @@ Twelve tests cover server-side service filtering, booking validation, the oil ch
 - Sign-in has no rate limiting.
 - The server does not set security headers such as Content-Security-Policy.
 - The interface is English only. Arabic text is accepted and stored correctly.
+<<<<<<< HEAD
 - Customers can create their own account; technician accounts are created only through the seed script, never by sign-up. Password recovery, online payments, notifications and parts inventory are out of scope.
 - Registration has no rate limiting or email verification.
+=======
+- Online payments, notifications, self-registration and parts inventory are out of scope.
+>>>>>>> 82573a0359914e956cb87e6e7025557e78c0d827
  
