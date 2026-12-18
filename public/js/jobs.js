@@ -3,9 +3,14 @@ import { $, esc, egp } from './util.js';
 
 const STATUSES = ['Booked', 'In Progress', 'Completed'];
 
+const FILTERS = [['active', 'Active'], ['completed', 'Completed'], ['all', 'All']];
+const matches = (job, filter) => filter === 'all' || (filter === 'completed') === (job.status === 'Completed');
+
 export function renderJobs() {
   const tech = state.user.role === 'technician';
-  $('#job-list').innerHTML = state.jobs.map((j) => {
+  $('#job-filter').innerHTML = FILTERS.map(([key, label]) =>
+    `<button data-filter="${key}" aria-pressed="${state.filter === key}">${label} (${state.jobs.filter((j) => matches(j, key)).length})</button>`).join('');
+  $('#job-list').innerHTML = state.jobs.filter((j) => matches(j, state.filter)).map((j) => {
     const step = STATUSES.indexOf(j.status);
     const next = STATUSES[step + 1];
     return `<article class="job" data-id="${j.id}">
@@ -23,6 +28,6 @@ export function renderJobs() {
         ${next ? `<div class="row"><button class="primary" data-action="status" data-next="${next}">Mark ${next}</button></div>` : ''}`
       : j.status === 'Booked' ? '<button data-action="cancel">Cancel booking</button>' : ''}
     </article>`;
-  }).join('') || '<p>No bookings yet.</p>';
+  }).join('') || `<p>No ${state.filter === 'all' ? '' : state.filter + ' '}bookings.</p>`;
 }
 

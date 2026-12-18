@@ -41,3 +41,7 @@ legend { font-size:1.3rem; margin-bottom:10px; }
 dialog { width:min(92vw, 380px); border:0; border-radius:12px; padding:22px; }
 dialog::backdrop { background:rgba(16,42,51,.65); }
 @media (min-width:720px) { nav { width:auto; } nav button { flex:none; } }
+
+.tech [data-view=book], .tech [data-action=choose] { display:none; }
+#job-filter { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
+#job-filter button[aria-pressed=true] { background:var(--petrol); color:#fff; }

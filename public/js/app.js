@@ -10,6 +10,7 @@ function render() {
   document.querySelectorAll('[data-view]').forEach((b) =>
     b.dataset.view === state.view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
   const tech = state.user?.role === 'technician';
+  document.body.classList.toggle('tech', tech);
   $('#jobs-tab').textContent = $('#jobs-title').textContent = tech ? 'Job list' : 'My bookings';
   $('#account').innerHTML = state.user
     ? `${esc(state.user.name)} <button data-action="logout">Sign out</button>`
@@ -31,9 +32,10 @@ async function show(view) {
 document.addEventListener('click', async (e) => {
   const button = e.target.closest('button');
   if (!button) return;
-  const { view, action, id, next } = button.dataset;
+  const { view, action, id, next, filter } = button.dataset;
   const job = button.closest('.job');
   const url = `/api/bookings/${job?.dataset.id}`;
+  if (filter) { state.filter = filter; return renderJobs(); }
   try {
     if (view) await show(view);
     if (action === 'login') $('#login').showModal();
@@ -63,7 +65,7 @@ $('#login-form').addEventListener('submit', async (e) => {
     $('#login-error').textContent = '';
     $('#login').close();
     render();
-    if (state.view !== 'book') await show('jobs');
+    if (state.view !== 'book' || state.user.role === 'technician') await show('jobs');
   } catch (err) {
     $('#login-error').textContent = err.message;
   }
@@ -91,7 +93,7 @@ registerForm.addEventListener('submit', async (e) => {
     registerForm.reset();
     $('#register').close();
     render();
-    if (state.view !== 'book') await show('jobs');
+    if (state.view !== 'book' || state.user.role === 'technician') await show('jobs');
     say(`Welcome, ${state.user.name}. Your account is ready.`);
   } catch (err) {
     for (const [name, text] of Object.entries(err.fields ?? {})) {
