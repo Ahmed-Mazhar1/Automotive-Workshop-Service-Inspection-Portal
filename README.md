@@ -65,6 +65,16 @@ New customers can also use **Sign in → Create an account**. Technician account
 ### 📱 Try it on a phone
 Connect the phone to the same Wi-Fi as your PC, run `ipconfig`, and open `http://<your IPv4 address>:3000`. Allow Node.js through the firewall on private networks only.
 
+### 🩺 Troubleshooting
+
+| Problem | What to do |
+|---|---|
+| `npm` or `node` is not recognized (Windows) | Add the Node.js folder to your PATH, then open a new terminal. In PowerShell, use `npm.cmd` if scripts are blocked |
+| `no such table: users` | Run `npm run seed` once so the tables and sample data are created |
+| `npm run seed` stops and asks for passwords | Copy `.env.example` to `.env` and fill in both passwords first |
+| A database viewer shows older data than the app | SQLite runs in WAL mode, so a viewer that reads only `workshop.db` can lag behind. Stop the server and refresh, or query with `better-sqlite3` |
+| Phone cannot open the page | Same Wi-Fi as the PC, use the PC's IPv4 address, and allow Node.js through the firewall on private networks |
+
 ## 🗺️ The three journeys
 
 <details open>
@@ -140,17 +150,6 @@ Tests use a temporary database, so your real data is never touched.
 | `persistence.test.js` | 1 | Real server **restart**: bookings, status, notes and costs survive |
 | `api.test.js` | 1 | Whole booking-to-completion workflow |
 
-### ✏️ Manual test results — *add yours here*
-
-| Check | Result | Date | Evidence |
-|---|---|---|---|
-| ✏️ **[ADD]** J1 on PC and phone | | | |
-| ✏️ **[ADD]** J2 on PC and phone | | | |
-| ✏️ **[ADD]** J3 on PC and phone | | | |
-| ✏️ **[ADD]** Keyboard-only walkthrough | | | |
-| ✏️ **[ADD]** Accessibility checks (labels, focus, contrast) | | | |
-| ✏️ **[ADD]** Browsers and devices compared | | | |
-
 ## 📁 Project structure
 
 ```
@@ -168,7 +167,6 @@ tests/                 *.test.js and helpers.js
 | Symptom | Cause | Fix |
 |---|---|---|
 | The year changed from **2010 to 2009** before saving | Scrolling over a focused number input changes its value | Year, mileage and cost fields are now numeric text inputs; the server still checks them |
-| ✏️ **[ADD]** second defect (insufficient-evidence case) | | |
 
 ## ⚠️ Known limitations
 
